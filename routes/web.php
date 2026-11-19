@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SpeakerController;
@@ -22,6 +22,9 @@ Route::middleware('auth')->group(function () {
 
     // halaman awal (Daftar Narasumber)
     Route::get('/', [SpeakerController::class, 'index'])->name('speakers.index');
+    // Daftar Event untuk pengguna yang sudah login
+    Route::get('/events', [EventController::class, 'index'])->name('events.index');
+    
 
     Route::get('/tickets', [EventController::class, 'index'])->name('tickets.index');
 
@@ -39,6 +42,8 @@ Route::middleware('auth')->group(function () {
 
         // hapus narsum
         Route::delete('/speakers/{id}', [SpeakerController::class, 'destroy']);
+        // Kelola Event khusus Admin
+        Route::resource('events', EventController::class)->except(['index', 'show']);
     });
     Route::resource('tickets', TicketController::class)->except(['index', 'show']);
 });
