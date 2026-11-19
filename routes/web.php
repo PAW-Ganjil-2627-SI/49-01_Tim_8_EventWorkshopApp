@@ -3,6 +3,7 @@ use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SpeakerController;
+use App\Http\Controllers\TicketController;
 
 // 1. Rute Tamu (Belum Login)
 Route::middleware('guest')->group(function () {
@@ -22,6 +23,9 @@ Route::middleware('auth')->group(function () {
     // halaman awal (Daftar Narasumber)
     Route::get('/', [SpeakerController::class, 'index'])->name('speakers.index');
 
+    // Daftar Event (untuk pengguna yang sudah login)
+    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+
     // 3. Rute Khusus Admin (Tambah, Edit, Update, Hapus)
     Route::middleware('role:admin')->group(function () {
         // buat narsum
@@ -34,6 +38,7 @@ Route::middleware('auth')->group(function () {
 
         // hapus narsum
         Route::delete('/speakers/{id}', [SpeakerController::class, 'destroy']);
+
+        Route::resource('tickets', TicketController::class);
     });
 });
-Route::resource('peserta', PesertaController::class);
