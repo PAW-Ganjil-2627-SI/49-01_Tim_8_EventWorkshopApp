@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SpeakerController;
@@ -36,3 +36,4 @@ Route::middleware('auth')->group(function () {
         Route::delete('/speakers/{id}', [SpeakerController::class, 'destroy']);
     });
 });
+Route::resource('peserta', PesertaController::class);
