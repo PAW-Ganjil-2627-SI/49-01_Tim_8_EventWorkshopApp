@@ -22,6 +22,9 @@ Route::middleware('auth')->group(function () {
 
     // halaman awal (Daftar Narasumber)
     Route::get('/', [SpeakerController::class, 'index'])->name('speakers.index');
+    // Daftar Event untuk pengguna yang sudah login
+    Route::get('/events', [EventController::class, 'index'])->name('events.index');
+    
 
     // Daftar Event (untuk pengguna yang sudah login)
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
