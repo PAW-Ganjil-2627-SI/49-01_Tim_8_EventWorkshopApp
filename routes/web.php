@@ -26,14 +26,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
     
 
-<<<<<<< Updated upstream
+
 
     Route::get('/tickets', [EventController::class, 'index'])->name('tickets.index');
     
     // 3. Rute Khusus Admin (Tambah, Edit, Update, Hapus)
-=======
+
     // 3 Khusus Admin (Tambah, Edit, Update, Hapus)
->>>>>>> Stashed changes
+
     Route::middleware('role:admin')->group(function () {
         // buat narsum
         Route::get('/speakers/tambah', [SpeakerController::class, 'create']);
