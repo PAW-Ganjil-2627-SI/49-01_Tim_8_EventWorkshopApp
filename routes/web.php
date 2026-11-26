@@ -30,13 +30,11 @@ Route::middleware('auth')->group(function () {
     // Daftar Event (untuk pengguna yang sudah login)
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
 
-e28c0527e7fc2bc854e139798318f456037ebfef
 
     // 3. Rute Khusus Admin (Tambah, Edit, Update, Hapus)
 
     // 3 Khusus Admin (Tambah, Edit, Update, Hapus)
 
-e28c0527e7fc2bc854e139798318f456037ebfef
     Route::middleware('role:admin')->group(function () {
         // buat narsum
         Route::get('/speakers/tambah', [SpeakerController::class, 'create']);
