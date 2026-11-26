@@ -9,6 +9,6 @@ class Ticket extends Model
 {
     use HasFactory;
 
-    protected $table = 'daftar tickets';
+    protected $table = 'tickets';
     protected $fillable = ['nama_pembeli', 'tipe_tiket', 'harga', 'kuota', 'benefit'];
 }
