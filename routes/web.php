@@ -5,10 +5,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TicketController;
-
-
-use App\Http\Controllers\EventController;
-
 use App\Http\Controllers\PesertaController;
 
 // 1. Rute Tamu (Belum Login)
