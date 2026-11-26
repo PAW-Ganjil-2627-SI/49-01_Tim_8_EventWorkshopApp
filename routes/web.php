@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
