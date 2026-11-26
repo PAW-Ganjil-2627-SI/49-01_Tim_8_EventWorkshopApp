@@ -5,7 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TicketController;
 
-// 1. Rute Tamu (Belum Login)
+// 1 Rute Tamu (Belum Login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])
@@ -16,7 +16,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 });
 
-// 2. Rute Wajib Login (Bisa diakses Admin maupun User)
+// 2 Rute Wajib Login (Bisa diakses Admin maupun User)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -26,11 +26,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
     
 
-    Route::get('/tickets', [EventController::class, 'index'])->name('tickets.index');
+<<<<<<< Updated upstream
 
     Route::get('/tickets', [EventController::class, 'index'])->name('tickets.index');
     
     // 3. Rute Khusus Admin (Tambah, Edit, Update, Hapus)
+=======
+    // 3 Khusus Admin (Tambah, Edit, Update, Hapus)
+>>>>>>> Stashed changes
     Route::middleware('role:admin')->group(function () {
         // buat narsum
         Route::get('/speakers/tambah', [SpeakerController::class, 'create']);

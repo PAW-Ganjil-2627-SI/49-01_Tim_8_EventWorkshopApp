@@ -31,13 +31,13 @@ class PesertaController extends Controller
         return redirect()->route('peserta.index')->with('success', 'Data peserta berhasil ditambahkan!');
     }
 
- public function edit($id)
+ public  function edit($id)
 {
     $peserta = Peserta::findOrFail($id);
     return view('peserta.edit', compact('peserta'));
 }
 
-public function update(Request $request, $id)
+ public function update(Request $request,$id)
 {
     $request->validate([
         'nama'     => 'required',
