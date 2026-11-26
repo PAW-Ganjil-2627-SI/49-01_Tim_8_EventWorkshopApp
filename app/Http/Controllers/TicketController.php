@@ -9,7 +9,7 @@ class TicketController extends Controller
 {
     public function index()
     {
-        $tickets = Ticket::latest()->get();
+        $tickets = Ticket::get();
         return view('tickets.index', compact('tickets'));
     }
 
