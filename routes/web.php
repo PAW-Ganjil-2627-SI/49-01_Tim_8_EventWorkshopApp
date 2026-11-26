@@ -40,7 +40,7 @@ Route::middleware('auth')->group(function () {
     // Modul Peserta
     Route::get('/peserta', [PesertaController::class, 'index'])->name('peserta.index');
 
-=======
+
     // Halaman awal (Daftar Narasumber)
     Route::get('/', [SpeakerController::class, 'index'])->name('speakers.index');
 
