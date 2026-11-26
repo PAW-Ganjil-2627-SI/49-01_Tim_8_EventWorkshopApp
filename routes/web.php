@@ -26,6 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
     
 
+    // Daftar Event (untuk pengguna yang sudah login)
+    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+
     // 3. Rute Khusus Admin (Tambah, Edit, Update, Hapus)
     Route::middleware('role:admin')->group(function () {
         // buat narsum
@@ -41,6 +44,4 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('tickets', TicketController::class);
     });
-    Route::resource('tickets', TicketController::class)->except(['index', 'show']);
 });
-Route::resource('peserta', PesertaController::class);

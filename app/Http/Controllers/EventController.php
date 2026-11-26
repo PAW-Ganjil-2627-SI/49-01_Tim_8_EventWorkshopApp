@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\EventController;
 use Illuminate\Http\Request;
 use App\Models\Event;
 
