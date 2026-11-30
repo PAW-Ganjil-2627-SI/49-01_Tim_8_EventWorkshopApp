@@ -18,8 +18,8 @@
             <form action="{{ route('tickets.store') }}" method="POST">
                 @csrf
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Nama Pemesan / Pembeli</label>
-                    <input type="text" name="nama_pembeli" class="form-control" placeholder="Contoh: Dea" value="{{ old('nama_pembeli') }}" required>
+                    <label class="form-label fw-semibold">Nama Event</label>
+                    <input type="text" name="nama_event" class="form-control" placeholder="Contoh: Seminar Strategi Bisnis" value="{{ old('nama_event') }}" required>
                 </div>
 
                 <div class="mb-3">

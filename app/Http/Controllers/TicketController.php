@@ -21,21 +21,21 @@ class TicketController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama_pembeli' => 'required|string|max:255',
-            'kategori'     => 'required|string',
-            'harga'        => 'required|numeric',
-            'kuota'        => 'required|numeric',
-            'fasilitas'    => 'nullable|array',
+            'nama_event' => 'required|string|max:255',
+            'kategori'   => 'required|string',
+            'harga'      => 'required|numeric',
+            'kuota'      => 'required|numeric',
+            'fasilitas'  => 'nullable|array',
         ]);
 
         $benefit = $request->has('fasilitas') ? implode(', ', $request->fasilitas) : '-';
 
         Ticket::create([
-            'nama_pembeli' => $request->nama_pembeli,
-            'tipe_tiket'   => $request->kategori,
-            'harga'        => $request->harga,
-            'kuota'        => $request->kuota,
-            'benefit'      => $benefit,
+            'nama_event' => $request->nama_event,
+            'tipe_tiket' => $request->kategori,
+            'Harga'      => $request->harga,
+            'Kuota'      => $request->kuota,
+            'Benefit'    => $benefit,
         ]);
 
         return redirect()->route('tickets.index')->with('success', 'Tiket berhasil ditambahkan!');
@@ -54,21 +54,21 @@ class TicketController extends Controller
     public function update(Request $request, Ticket $ticket)
     {
         $request->validate([
-            'nama_pembeli' => 'required|string|max:255',
-            'kategori'     => 'required|string',
-            'harga'        => 'required|numeric',
-            'kuota'        => 'required|numeric',
-            'fasilitas'    => 'nullable|array',
+            'nama_event' => 'required|string|max:255',
+            'kategori'   => 'required|string',
+            'harga'      => 'required|numeric',
+            'kuota'      => 'required|numeric',
+            'fasilitas'  => 'nullable|array',
         ]);
 
         $benefit = $request->has('fasilitas') ? implode(', ', $request->fasilitas) : '-';
 
         $ticket->update([
-            'nama_pembeli' => $request->nama_pembeli,
-            'tipe_tiket'   => $request->kategori,
-            'harga'        => $request->harga,
-            'kuota'        => $request->kuota,
-            'benefit'      => $benefit,
+            'nama_event' => $request->nama_event,
+            'tipe_tiket' => $request->kategori,
+            'Harga'      => $request->harga,
+            'Kuota'      => $request->kuota,
+            'Benefit'    => $benefit,
         ]);
 
         return redirect()->route('tickets.index')->with('success', 'Data tiket berhasil diperbarui!');

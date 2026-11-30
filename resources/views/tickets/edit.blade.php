@@ -19,8 +19,8 @@
         @method('PUT')
         
         <div class="mb-3">
-            <label class="form-label fw-semibold">Nama Pemesan / Pembeli</label>
-            <input type="text" name="nama_pembeli" class="form-control" value="{{ old('nama_pembeli', $ticket->nama_pembeli) }}" required>
+            <label class="form-label fw-semibold">Nama Event</label>
+            <input type="text" name="nama_pembeli" class="form-control" value="{{ old('nama_event', $ticket->nama_event) }}" required>
         </div>
 
         <div class="mb-3">

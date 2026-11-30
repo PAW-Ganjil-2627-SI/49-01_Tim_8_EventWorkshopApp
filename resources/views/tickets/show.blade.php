@@ -8,8 +8,8 @@
 
     <div class="bg-light p-4 rounded-3 mb-4">
         <div class="mb-3 border-bottom pb-2">
-            <small class="text-muted d-block fw-semibold">Nama Pemesan / Pembeli</small>
-            <span class="fs-5 fw-bold text-dark">{{ $ticket->nama_pembeli ?? '-' }}</span>
+            <small class="text-muted d-block fw-semibold">Nama Event </small>
+            <span class="fs-5 fw-bold text-dark">{{ $ticket->nama_event ?? '-' }}</span>
         </div>
 
         <div class="mb-3 border-bottom pb-2">

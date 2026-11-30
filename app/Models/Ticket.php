@@ -9,6 +9,7 @@ class Ticket extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
     protected $table = 'tickets';
-    protected $fillable = ['nama_pembeli', 'tipe_tiket', 'harga', 'kuota', 'benefit'];
+    protected $fillable = ['nama_event', 'tipe_tiket', 'Harga', 'Kuota', 'Benefit'];
 }

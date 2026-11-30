@@ -3,94 +3,98 @@
 @section('title', 'Sistem Pengelolaan Event - Tiket')
 
 @section('content')
-@if (session('success'))
-    <div class="alert alert-success border-0 shadow-sm rounded-3 mb-4">
-        {{ session('success') }}
-    </div>
-@endif
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h4 class="fw-bold mb-0 text-dark">
-            {{ Auth::user()->role === 'admin' ? 'Pengelolaan Tiket' : 'Daftar Tiket' }}
-        </h4>
-    </div>
-    @if(Auth::user()->role === 'admin')
-        <a href="{{ route('tickets.create') }}" class="btn btn-primary px-3 py-2 rounded-3 shadow-sm fw-semibold">
-            <i class="bi bi-plus-lg me-1"></i> Tambah Tiket
-        </a>
+    {{-- Alert Sukses --}}
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                <div>{{ session('success') }}</div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     @endif
-</div>
 
-<div class="row g-4">
-    @forelse ($tickets as $ticket)
-        @php
-            $nama = $ticket->nama_pembeli ?? '-';
-            $inisial = strtoupper(mb_substr(trim($nama), 0, 1)) ?: '?';
-        @endphp
+    {{-- Header Halaman --}}
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-3 border-bottom gap-3">
+        <div>
+            <h4 class="fw-bold text-dark mb-1">
+                {{ Auth::user()->role === 'admin' ? 'Pengelolaan Tiket' : 'Daftar Tiket' }}
+            </h4>
+            <p class="text-muted small mb-0">Kelola kategori tiket, nama event, harga, kuota, serta benefit peserta.</p>
+        </div>
+        @if(Auth::user()->role === 'admin')
+            <a href="{{ route('tickets.create') }}" class="btn btn-primary px-4 py-2 fw-semibold rounded-pill shadow-sm d-inline-flex align-items-center gap-2">
+                <span>+</span> Tambah Tiket
+            </a>
+        @endif
+    </div>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card border-0 shadow-sm h-100 rounded-4 bg-white">
-                <div class="card-body p-4 d-flex flex-column justify-content-between">
+    {{-- Grid Card Tiket (3 Kolom) --}}
+    <div class="row g-4">
+        @forelse ($tickets as $ticket)
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white d-flex flex-column justify-content-between">
                     <div>
-                        {{-- Header Kartu: Inisial + Nama + Nomor Urut --}}
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="d-flex align-items-center justify-content-center rounded-3 fw-bold fs-5 me-3 flex-shrink-0"
-                                 style="width: 44px; height: 44px; background-color: #e8f1ff; color: #0d6efd;">
-                                {{ $inisial }}
-                            </div>
-                            <div>
-                                <div class="fw-bold text-dark fs-6 lh-sm">{{ $nama }}</div>
-                                <small class="text-muted">#{{ $loop->iteration }}</small>
-                            </div>
-                        </div>
-
-                        {{-- Kategori --}}
+                        {{-- Judul & Badge Kategori --}}
                         <div class="mb-3">
-                            <div class="text-uppercase text-muted fw-semibold mb-1" style="font-size: 11px; letter-spacing: 0.5px;">
-                                KATEGORI
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-medium px-2 py-1 rounded-2 mb-2">
+                                {{ $ticket->tipe_tiket ?: '-' }}
+                            </span>
+                            <h5 class="fw-bold text-dark mb-1">{{ $ticket->nama_event ?: '-' }}</h5>
+                        </div>
+
+                        {{-- Harga & Kuota --}}
+                        <div class="d-flex justify-content-between align-items-center bg-light rounded-3 px-3 py-2 mb-3">
+                            <div>
+                                <small class="text-muted d-block" style="font-size: 0.7rem;">HARGA TIKET</small>
+                                <span class="fw-bold text-dark fs-6">
+                                    Rp {{ number_format($ticket->Harga ?? 0, 0, ',', '.') }}
+                                </span>
                             </div>
-                            <div class="fw-semibold text-dark small">
-                                {{ $ticket->tipe_tiket }}
+                            <div class="text-end">
+                                <small class="text-muted d-block" style="font-size: 0.7rem;">KUOTA</small>
+                                @php $kuota = $ticket->Kuota ?? 0; @endphp
+                                <span class="badge rounded-pill px-2 py-1 fw-semibold {{ $kuota <= 5 ? 'bg-warning bg-opacity-25 text-dark' : 'bg-primary bg-opacity-10 text-primary' }}">
+                                    <i class="bi bi-people-fill me-1"></i>{{ $kuota }} tiket
+                                </span>
                             </div>
                         </div>
 
-                        {{-- Benefit --}}
-                        <div class="mb-4">
-                            <div class="text-uppercase text-muted fw-semibold mb-1" style="font-size: 11px; letter-spacing: 0.5px;">
-                                BENEFIT
-                            </div>
-                            <div>
-                                @if(!empty($ticket->benefit) && $ticket->benefit !== '-')
-                                    @foreach(explode(', ', $ticket->benefit) as $item)
-                                        <span class="badge bg-light text-secondary border fw-normal me-1 mb-1 px-2 py-1 rounded-2">
+                        {{-- Benefit Tiket (Pill Chip Biru Muda) --}}
+                        <div class="mb-3">
+                            <small class="text-muted text-uppercase fw-semibold d-block mb-2" style="font-size: 0.7rem; letter-spacing: 0.5px;">BENEFIT</small>
+                            @if(!empty($ticket->Benefit) && $ticket->Benefit !== '-')
+                                @php
+                                    $benefits = array_filter(array_map('trim', explode(',', $ticket->Benefit)));
+                                @endphp
+                                <div class="d-flex flex-wrap gap-1">
+                                    @foreach($benefits as $item)
+                                        <span class="badge rounded-pill fw-medium px-3 py-2"
+                                              style="background-color: #ebf3ff; color: #0d6efd; font-size: 0.78rem;">
                                             {{ $item }}
                                         </span>
                                     @endforeach
-                                @else
-                                    <span class="text-muted small">-</span>
-                                @endif
-                            </div>
+                                </div>
+                            @else
+                                <span class="small text-muted">-</span>
+                            @endif
                         </div>
                     </div>
 
-                    {{-- Footer Kartu: Lihat Detail, Edit, Hapus --}}
-                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                        <a href="{{ route('tickets.show', $ticket) }}" class="text-decoration-none fw-semibold small text-primary">
-                            <i class="bi bi-eye me-1"></i>Lihat Detail <i class="bi bi-box-arrow-up-right ms-1" style="font-size: 11px;"></i>
+                    {{-- Footer Card: Lihat Detail + Tombol Edit & Hapus --}}
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center mt-2">
+                        <a href="{{ route('tickets.show', $ticket->id) }}" class="text-primary small fw-medium text-decoration-none">
+                            <i class="bi bi-ticket-perforated me-1"></i>Lihat Detail
                         </a>
-
                         @if(Auth::user()->role === 'admin')
-                            <div class="d-flex align-items-center gap-3">
-                                <a href="{{ route('tickets.edit', $ticket) }}" class="text-decoration-none fw-semibold small text-dark">
+                            <div class="d-flex align-items-center gap-2">
+                                <a href="{{ route('tickets.edit', $ticket->id) }}" class="btn btn-sm btn-light border rounded-pill px-3 fw-medium text-dark">
                                     Edit
                                 </a>
-
-                                <form action="{{ route('tickets.destroy', $ticket) }}" method="POST" class="d-inline m-0"
-                                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus tiket ini?')">
+                                <form action="{{ route('tickets.destroy', $ticket->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus tiket ini?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-link p-0 text-decoration-none fw-semibold small text-danger">
+                                    <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none fw-medium px-2">
                                         Hapus
                                     </button>
                                 </form>
@@ -99,25 +103,25 @@
                     </div>
                 </div>
             </div>
-        </div>
-    @empty
-        <div class="col-12">
-            <div class="card border-0 shadow-sm rounded-4 bg-white">
-                <div class="card-body text-center py-5 text-muted">
-                    @if(Auth::user()->role === 'admin')
-                        Belum ada data tiket. Klik tombol "Tambah Tiket" untuk menambahkan.
-                    @else
-                        Belum ada data tiket yang tersedia saat ini.
-                    @endif
+        @empty
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+                    <p class="text-muted mb-0">
+                        @if(Auth::user()->role === 'admin')
+                            Belum ada data tiket. Klik tombol "Tambah Tiket" untuk menambahkan.
+                        @else
+                            Belum ada data tiket yang tersedia saat ini.
+                        @endif
+                    </p>
                 </div>
             </div>
-        </div>
-    @endforelse
-</div>
-
-@if ($tickets->count() > 0)
-    <div class="text-center text-muted small mt-4">
-        Total Tiket Terdaftar: <strong class="text-dark">{{ $tickets->count() }}</strong>
+        @endforelse
     </div>
-@endif
+
+    {{-- Total Tiket di Bawah --}}
+    @if ($tickets->count() > 0)
+        <div class="text-center mt-5">
+            <span class="text-muted small">Total Tiket Terdaftar: <strong class="text-dark">{{ $tickets->count() }}</strong></span>
+        </div>
+    @endif
 @endsection
