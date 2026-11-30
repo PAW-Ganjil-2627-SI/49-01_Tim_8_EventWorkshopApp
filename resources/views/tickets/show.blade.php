@@ -19,18 +19,18 @@
 
         <div class="mb-3 border-bottom pb-2">
             <small class="text-muted d-block fw-semibold">Harga Tiket</small>
-            <span class="fs-5 fw-bold text-primary">Rp {{ number_format($ticket->harga, 0, ',', '.') }}</span>
+            <span class="fs-5 fw-bold text-primary">Rp {{ number_format($ticket->Harga, 0, ',', '.') }}</span>
         </div>
 
         <div class="mb-3 border-bottom pb-2">
             <small class="text-muted d-block fw-semibold">Kuota Tersedia</small>
-            <span class="badge bg-white text-dark border px-2 py-1">{{ $ticket->kuota }} Kursi</span>
+            <span class="badge bg-white text-dark border px-2 py-1">{{ $ticket->Kuota }} Kursi</span>
         </div>
 
         <div class="mb-2">
             <small class="text-muted d-block mb-2 fw-semibold">Fasilitas / Benefit Included</small>
-            @if(!empty($ticket->benefit) && $ticket->benefit !== '-')
-                @foreach(explode(', ', $ticket->benefit) as $item)
+            @if(!empty($ticket->Benefit) && $ticket->Benefit !== '-')
+                @foreach(explode(', ', $ticket->Benefit) as $item)
                     <span class="badge bg-white text-dark border me-1 mb-1 p-2 shadow-sm" style="font-size: 13px;">
                         ✓ {{ $item }}
                     </span>
