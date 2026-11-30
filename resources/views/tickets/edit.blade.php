@@ -4,7 +4,7 @@
 
 @section('content')
 @php
-    $fasilitas_selected = explode(', ', $ticket->benefit ?? '');
+    $fasilitas_selected = explode(', ', $ticket->Benefit ?? '');
 @endphp
 
 <div class="card border-0 shadow-sm mx-auto p-4" style="max-width: 600px; border-radius: 12px;">
@@ -20,7 +20,7 @@
         
         <div class="mb-3">
             <label class="form-label fw-semibold">Nama Event</label>
-            <input type="text" name="nama_pembeli" class="form-control" value="{{ old('nama_event', $ticket->nama_event) }}" required>
+            <input type="text" name="nama_event" class="form-control" value="{{ old('nama_event', $ticket->nama_event) }}" required>
         </div>
 
         <div class="mb-3">
@@ -34,12 +34,12 @@
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Harga Tiket</label>
-            <input type="number" name="harga" class="form-control" value="{{ old('harga', $ticket->harga) }}" required>
+            <input type="number" name="harga" class="form-control" value="{{ old('harga', $ticket->Harga) }}" required>
         </div>
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Kuota Tiket</label>
-            <input type="number" name="kuota" class="form-control" value="{{ old('kuota', $ticket->kuota) }}" required>
+            <input type="number" name="kuota" class="form-control" value="{{ old('kuota', $ticket->Kuota) }}" required>
         </div>
 
         <div class="mb-4">
