@@ -18,34 +18,21 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 });
 
-// 2. Rute Wajib Login (Bisa diakses Admin maupun User)
+// 2. Rute Wajib Login (Admin & User - Read Only untuk User)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
 
     // Halaman awal & Modul Speaker
     Route::get('/', [SpeakerController::class, 'index']);
     Route::get('/speakers', [SpeakerController::class, 'index'])->name('speakers.index');
 
-    // Modul Master Event
+    // Modul Master Event (Daftar)
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
 
-    // Modul Tiket & Kategori
+    // Modul Tiket & Kategori (Daftar)
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
 
-    // Modul Peserta
-    Route::get('/peserta', [PesertaController::class, 'index'])->name('peserta.index');
-
-
-    // Halaman awal (Daftar Narasumber)
-    Route::get('/', [SpeakerController::class, 'index'])->name('speakers.index');
-
-    // Daftar Event & Tiket untuk pengguna yang sudah login
-    Route::get('/events', [EventController::class, 'index'])->name('events.index');
-    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
-
-
-    // 3. Rute Khusus Admin (Tambah, Edit, Update, Hapus)
+    // 3. Rute Khusus Admin (Semua CRUD + Semua Akses Peserta)
     Route::middleware('role:admin')->group(function () {
         // Kelola Speaker
         Route::get('/speakers/tambah', [SpeakerController::class, 'create'])->name('speakers.create');
@@ -54,31 +41,17 @@ Route::middleware('auth')->group(function () {
         Route::put('/speakers/{id}', [SpeakerController::class, 'update'])->name('speakers.update');
         Route::delete('/speakers/{id}', [SpeakerController::class, 'destroy'])->name('speakers.destroy');
 
-
-        // Kelola Event
+        // Kelola Event (Create, Store, Edit, Update, Destroy)
         Route::resource('events', EventController::class)->except(['index', 'show']);
 
-        // Kelola Tiket
+        // Kelola Tiket (Create, Store, Edit, Update, Destroy)
         Route::resource('tickets', TicketController::class)->except(['index', 'show']);
 
-        // Kelola Peserta
-        Route::resource('peserta', PesertaController::class)->except(['index', 'show']);
-
-        // edit update narsum
-        Route::get('/speakers/{id}/edit', [SpeakerController::class, 'edit']);
-        Route::put('/speakers/{id}', [SpeakerController::class, 'update']);
-
-        // hapus narsum
-        Route::delete('/speakers/{id}', [SpeakerController::class, 'destroy']);
-
-        // CRUD Tickets (kecuali index karena sudah ada di atas)
-        Route::resource('tickets', TicketController::class)->except(['index']);
-
-        // CRUD Events (kecuali index karena sudah ada di atas)
-        Route::resource('events', EventController::class)->except(['index']);
-
-        // CRUD Peserta
+        // Kelola Peserta (Full CRUD termasuk Index & Show khusus Admin)
         Route::resource('peserta', PesertaController::class);
-
     });
+
+    // Detail Event & Tiket (Ditaruh setelah grup admin agar tidak bentrok dengan /create)
+    Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
 });

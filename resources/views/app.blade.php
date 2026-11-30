@@ -17,30 +17,33 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <<ul class="navbar-nav me-auto">
-         @auth
-        <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('events.*') ? 'active fw-semibold' : '' }}" href="{{ route('events.index') }}">
-                Master Event
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link {{ request()->is('/') || request()->routeIs('speakers.*') ? 'active fw-semibold' : '' }}" href="{{ route('speakers.index') }}">
-                Narasumber
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('tickets.*') ? 'active fw-semibold' : '' }}" href="{{ route('tickets.index') }}">
-                Tiket & Kategori
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('peserta.*') ? 'active fw-semibold' : '' }}" href="{{ route('peserta.index') }}">
-                Peserta
-            </a>
-        </li>
-        @endauth
-        </ul>
+                <ul class="navbar-nav me-auto">
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('events.*') ? 'active fw-semibold' : '' }}" href="{{ route('events.index') }}">
+                                Master Event
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('/') || request()->routeIs('speakers.*') ? 'active fw-semibold' : '' }}" href="{{ route('speakers.index') }}">
+                                Narasumber
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('tickets.*') ? 'active fw-semibold' : '' }}" href="{{ route('tickets.index') }}">
+                                Tiket & Kategori
+                            </a>
+                        </li>
+                        @if(Auth::user()->role === 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('peserta.*') ? 'active fw-semibold' : '' }}" href="{{ route('peserta.index') }}">
+                                    Peserta
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
+                </ul>
+
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
                     @guest
                         <li class="nav-item">

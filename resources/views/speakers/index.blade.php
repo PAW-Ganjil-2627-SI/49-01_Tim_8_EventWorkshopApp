@@ -18,11 +18,18 @@
     <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
         <div>
             <h3 class="fw-bold text-dark mb-1">Daftar Narasumber</h3>
-            <p class="text-muted small mb-0">Kelola daftar profil narasumber, asal institusi, keahlian, dan tautan portofolio.</p>
+            <p class="text-muted small mb-0">
+                {{ Auth::user()->role === 'admin'
+                    ? 'Kelola daftar profil narasumber, asal institusi, keahlian, dan tautan portofolio.'
+                    : 'Lihat daftar profil narasumber, asal institusi, keahlian, dan tautan portofolio.' }}
+            </p>
         </div>
-        <a href="{{ url('/speakers/tambah') }}" class="btn btn-primary px-3 py-2 fw-medium rounded-pill shadow-sm d-inline-flex align-items-center gap-1">
-            <span>+</span> Tambah Narasumber
-        </a>
+
+        @if(Auth::user()->role === 'admin')
+            <a href="{{ route('speakers.create') }}" class="btn btn-primary px-3 py-2 fw-medium rounded-pill shadow-sm d-inline-flex align-items-center gap-1">
+                <span>+</span> Tambah Narasumber
+            </a>
+        @endif
     </div>
 
     {{-- Grid Card Narasumber --}}
@@ -33,7 +40,7 @@
                     <div>
                         {{-- Header Card: Inisial & Nama --}}
                         <div class="d-flex align-items-center mb-3">
-                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary fw-bold d-flex align-items-center justify-content-center me-3" 
+                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary fw-bold d-flex align-items-center justify-content-center me-3"
                                  style="width: 48px; height: 48px; min-width: 48px; font-size: 18px;">
                                 {{ strtoupper(substr($item->nama, 0, 1)) }}
                             </div>
@@ -55,7 +62,7 @@
                             <div class="d-flex flex-wrap gap-1">
                                 @if(!empty($item->keahlian))
                                     @foreach (explode(', ', $item->keahlian) as $skill)
-                                        <span class="badge rounded-pill fw-normal px-2 py-1" 
+                                        <span class="badge rounded-pill fw-normal px-2 py-1"
                                               style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; font-size: 11px;">
                                             {{ $skill }}
                                         </span>
@@ -71,7 +78,7 @@
                     <div class="pt-3 border-top mt-2 d-flex justify-content-between align-items-center">
                         <div>
                             @if($item->portofolio)
-                                <a href="{{ $item->portofolio }}" target="_blank" rel="noopener noreferrer" 
+                                <a href="{{ $item->portofolio }}" target="_blank" rel="noopener noreferrer"
                                    class="text-decoration-none small fw-semibold text-primary d-inline-flex align-items-center gap-1">
                                     Portofolio ↗
                                 </a>
@@ -79,21 +86,24 @@
                                 <span class="text-muted small">-</span>
                             @endif
                         </div>
-                        <div class="d-flex gap-2">
-                            <a href="{{ url('/speakers/' . $item->id . '/edit') }}" 
-                               class="btn btn-sm btn-light border rounded-pill px-3 py-1 text-dark fw-medium" style="font-size: 12px;">
-                                Edit
-                            </a>
-                            <form action="{{ url('/speakers/' . $item->id) }}" method="POST" 
-                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus {{ $item->nama }}?');" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" 
-                                        class="btn btn-sm btn-outline-danger border-0 rounded-pill px-3 py-1 fw-medium" style="font-size: 12px;">
-                                    Hapus
-                                </button>
-                            </form>
-                        </div>
+
+                        @if(Auth::user()->role === 'admin')
+                            <div class="d-flex gap-2">
+                                <a href="{{ route('speakers.edit', $item->id) }}"
+                                   class="btn btn-sm btn-light border rounded-pill px-3 py-1 text-dark fw-medium" style="font-size: 12px;">
+                                    Edit
+                                </a>
+                                <form action="{{ route('speakers.destroy', $item->id) }}" method="POST"
+                                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus {{ $item->nama }}?');" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger border-0 rounded-pill px-3 py-1 fw-medium" style="font-size: 12px;">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -102,12 +112,16 @@
                 <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
                     <p class="fs-2 mb-2">📋</p>
                     <h6 class="fw-bold text-dark">Belum Ada Data Narasumber</h6>
-                    <p class="text-muted small mb-3">Mulai tambahkan profil pembicara untuk melihat daftar di sini.</p>
-                    <div>
-                        <a href="{{ url('/speakers/tambah') }}" class="btn btn-primary btn-sm rounded-pill px-3 py-2">
-                            Tambah Narasumber Pertama
-                        </a>
-                    </div>
+                    @if(Auth::user()->role === 'admin')
+                        <p class="text-muted small mb-3">Mulai tambahkan profil pembicara untuk melihat daftar di sini.</p>
+                        <div>
+                            <a href="{{ route('speakers.create') }}" class="btn btn-primary btn-sm rounded-pill px-3 py-2">
+                                Tambah Narasumber Pertama
+                            </a>
+                        </div>
+                    @else
+                        <p class="text-muted small mb-0">Data narasumber belum tersedia saat ini.</p>
+                    @endif
                 </div>
             </div>
         @endforelse

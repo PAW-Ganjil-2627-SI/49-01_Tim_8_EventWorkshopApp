@@ -61,7 +61,7 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-warning w-100 py-2 fw-bold text-dark">Perbarui Tiket</button>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold text-light">Perbarui Tiket</button>
         <div class="text-center mt-3">
             <a href="{{ route('tickets.index') }}" class="text-decoration-none text-muted">← Kembali ke Daftar Tiket</a>
         </div>
