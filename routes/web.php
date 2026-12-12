@@ -55,3 +55,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
     Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
 });
+// Endpoint API publik untuk data event
+Route::get('/api/events-json', function () {
+    return response()->json(
+        \App\Models\Event::all()
+    );
+});
