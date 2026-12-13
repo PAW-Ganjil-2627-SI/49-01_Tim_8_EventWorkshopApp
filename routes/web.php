@@ -61,3 +61,7 @@ Route::get('/api/events-json', function () {
         \App\Models\Event::all()
     );
 });
+// Endpoint API untuk praktikum deployment
+Route::get('/api/speakers', function () {
+    return \App\Models\Speaker::all();
+});
