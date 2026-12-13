@@ -24,7 +24,7 @@
 
         <div class="mb-3 border-bottom pb-2">
             <small class="text-muted d-block fw-semibold">Kuota Tersedia</small>
-            <span class="badge bg-white text-dark border px-2 py-1">{{ $ticket->kuota }} Kursi</span>
+            <span class="badge bg-white text-dark border px-2 py-1">{{ $ticket->Kuota }} Kursi</span>
         </div>
 
         <div class="mb-2">

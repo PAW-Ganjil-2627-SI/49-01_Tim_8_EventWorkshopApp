@@ -54,8 +54,14 @@ Route::middleware('auth')->group(function () {
     // Detail Event & Tiket (Ditaruh setelah grup admin agar tidak bentrok dengan /create)
     Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
     Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
-    
 });
-  Route::get('/api/tickets', function () {
-    return \App\Models\Ticket::all();
-    });
+// Endpoint API publik untuk data event
+Route::get('/api/events-json', function () {
+    return response()->json(
+        \App\Models\Event::all()
+    );
+});
+// Endpoint API untuk praktikum deployment
+Route::get('/api/speakers', function () {
+    return \App\Models\Speaker::all();
+});
