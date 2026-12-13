@@ -54,4 +54,8 @@ Route::middleware('auth')->group(function () {
     // Detail Event & Tiket (Ditaruh setelah grup admin agar tidak bentrok dengan /create)
     Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
     Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+    
 });
+  Route::get('/api/tickets', function () {
+    return \App\Models\Ticket::all();
+    });
